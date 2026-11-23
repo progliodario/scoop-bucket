@@ -1,10 +1,10 @@
 {
-    "version": "1.6.0",
+    "version": "1.6.1",
     "description": "Download YouTube and YouTube Music videos and playlists from a local web page (10 at a time, numbered files, subscriptions).",
     "homepage": "https://github.com/progliodario/YT-Grabber",
     "license": "MIT",
-    "url": "https://github.com/progliodario/YT-Grabber/releases/download/v1.6.0/YT-Grabber-Setup-1.6.0.exe",
-    "hash": "43205917f96398af0f56d5e1526a300600d2a212e2e38db81fcd37ed46ccdbee",
+    "url": "https://github.com/progliodario/YT-Grabber/releases/download/v1.6.1/YT-Grabber-Setup-1.6.1.exe",
+    "hash": "50e927f129bb8ad6a5c5bea977dabe3dc5b8daae4e2f611cb79eaef63da17cfe",
     "innosetup": true,
     "shortcuts": [
         [
