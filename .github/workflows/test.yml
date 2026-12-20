@@ -2,13 +2,25 @@ name: Test the manifest
 
 on:
   push:
+  pull_request:
+    branches: [main]
   workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   install:
     runs-on: windows-latest
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
       - name: Install Scoop
         shell: pwsh
         run: |
@@ -24,7 +36,7 @@ jobs:
           if (-not (Test-Path $app)) { throw 'YT-Grabber.exe was not installed' }
           Start-Process $app -ArgumentList '--background','--port','8795'
           $ok = $false
-          for ($i = 0; $i -lt 300; $i++) {   # the first start downloads ffmpeg
+          for ($i = 0; $i -lt 300; $i++) {
             try { $r = Invoke-RestMethod http://127.0.0.1:8795/api/ping -TimeoutSec 3; if ($r.app -eq 'yt-grabber') { $ok = $true; break } } catch { }
             Start-Sleep 2
           }
